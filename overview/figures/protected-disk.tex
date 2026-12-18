@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{lmodern,amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+% Theorem 5.2 and Corollary 5.3, Lemma 5.4 and Theorem B.1,
+% Theorem 5.5, Proposition 5.6 and Theorem 5.7.
+% The diamonds represent restricted domains. They are schematic, not
+% exact light cones for a curved metric. The centre is a spatial view.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,
+    arrow/.style={-{Stealth[length=2mm,width=1.5mm]},line width=.6pt},
+    point/.style={circle,fill=black,inner sep=0pt,minimum size=1.5mm},
+    edge/.style={draw=black!60,line width=.4pt},
+    arrowlabel/.style={inner sep=.8pt,above=1mm}]
+  \node at (14,19) {Given germ};
+  \node at (60,19) {Normalized data};
+  \node at (106,19) {Development};
+  % The tangent to the maximal disk at the mark is horizontal.
+  \path[edge,fill=black!10]
+    (14,10)..controls(11,6) and (9,3)..(5,.8)
+    ..controls(9,-3) and (11,-6)..(14,-10)
+    ..controls(17,-6) and (19,-3)..(23,.8)
+    ..controls(19,3) and (17,6)..cycle;
+  \draw[semithick] (0,2.5)..controls(8,-.83333) and (20,-.83333)..(28,2.5);
+  \node[point] at (14,0) {};
+  \node at (14,3.4) {$x_*$};
+  \node at (14,13) {Maximal disk};
+  % The inner data are protected before the based coordinate change.
+  \fill[black!7] (60,0) circle (14.4);
+  \fill[black!23] (60,0) circle (9.6);
+  \draw[edge] (60,0) circle (14.4);
+  \draw[semithick] (60,0) circle (9.6);
+  \node at (60,11.9) {$B_{3/2}$};
+  \node at (60,2.2) {$B_1$};
+  \node at (60,-3) {fixed};
+  \node at (44,-11.7) {$\mathbb R^3$};
+  \draw[arrow] (29.3,1.6)--node[arrowlabel] {rescale} (44.2,1.6);
+  \node at (36.75,-2) {and extend};
+  \draw[arrow] (75.8,1.6)--node[arrowlabel] {decode} (90.7,1.6);
+  \node at (83.25,-2) {and evolve};
+  % A smaller domain of dependence is compared at the physical scale.
+  \node at (106,13) {Common core};
+  \path[edge,fill=black!10] (97,0)--(106,9)--(115,0)--(106,-9)--cycle;
+  \draw[semithick] (92,0)--(120,0);
+  \node[point] at (106,0) {};
+  \node at (106,3.4) {$g^{[r]}$};
+  \draw[arrow,densely dashed,rounded corners=1.5mm]
+    (106,-10.2)--(106,-20)--(14,-20)--(14,-11.2);
+  \node[fill=white,inner xsep=1.7mm] at (60,-20) {Local spin isometry at physical scale};
+\end{tikzpicture}
+\end{document}

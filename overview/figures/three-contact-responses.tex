@@ -1,0 +1,35 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{lmodern,amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+% Propositions 4.9--4.10, Lemma 4.11 and Theorem 4.12.
+% One chain for each basis element, with g a scalar or a vector component.
+% The upper row gives multiplier orders relative to g, not spatial weights.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,
+    flow/.style={-{Stealth[length=2mm,width=1.5mm]},line width=.6pt},
+    fine/.style={draw=black!45,line width=.32pt},
+    op/.style={above=0pt,inner sep=1.1pt},
+    stage/.style={inner sep=1.4pt}]
+  \fill[black!7] (0,10) rectangle (118,17);
+  \node at (12,13.5) {Fourier order};
+  \foreach \x/\k in {33/4,58/2,83/0,108/{-2}}{
+    \node at (\x,13.5) {$\k$};}
+  \foreach \x in {23,45.5,70.5,95.5} \draw[fine] (\x,11)--(\x,16);
+  \node[stage] (in) at (6,1) {$E_Ag$};
+  \foreach \x/\j in {33/0,58/1,83/2,108/3}{
+    \node[stage] (F\j) at (\x,1) {$F_A^{(\j)}$};}
+  \draw[flow] (in.east)--node[op] {$\mathcal R_4$} (F0.west);
+  \foreach \p/\q in {0/1,1/2,2/3}{
+    \draw[flow] (F\p.east)--node[op] {$\mathcal N_-$} (F\q.west);}
+  % After all five chains, the vector formula uses both contractions.
+  \draw[line width=.6pt] (108,-2.5)--(108,-6)--(27,-6);
+  \fill (88,-6) circle (.44);
+  \draw[flow] (27,-6)--(27,-11);
+  \draw[flow] (88,-6)--(88,-11);
+  \node at (57.5,-9.6) {sum over $A$};
+  \node at (27,-14) {Trace};
+  \node at (88,-14) {Trace and partial trace};
+  \node at (27,-20) {$\mathcal N^{\mathrm{src}}=\Delta^{-1}$};
+  \node at (88,-20) {$\mathcal V^{\mathrm{src}}=\Delta_L^{-1}$};
+\end{tikzpicture}
+\end{document}

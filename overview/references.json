@@ -1,0 +1,215 @@
+[
+  {
+    "id": "Czimek2018",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Czimek",
+        "given": "Stefan"
+      }
+    ],
+    "title": "An extension procedure for the constraint equations",
+    "container-title": "Annals of PDE",
+    "volume": "4",
+    "page": "2",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "DOI": "10.1007/s40818-017-0039-3",
+    "URL": "https://arxiv.org/abs/1609.08814v2"
+  },
+  {
+    "id": "gerard-wrochna2014",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Gérard",
+        "given": "Christian"
+      },
+      {
+        "family": "Wrochna",
+        "given": "Michał"
+      }
+    ],
+    "title": "Construction of Hadamard states by pseudo-differential calculus",
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "325",
+    "page": "713-755",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "DOI": "10.1007/s00220-013-1824-9",
+    "URL": "https://arxiv.org/abs/1209.2604v4"
+  },
+  {
+    "id": "IsthmusLocal2026",
+    "type": "article",
+    "author": [
+      {
+        "family": "Isthmus",
+        "given": "Lior"
+      }
+    ],
+    "title": "A projective twistor correspondence for local analytic Einstein germs",
+    "genre": "Preprint, version 1.1",
+    "publisher": "Zenodo",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.5281/zenodo.24197319",
+    "URL": "https://hexagonmath.org/2611.00123v2"
+  },
+  {
+    "id": "LeBrun1984",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "LeBrun",
+        "given": "Claude R."
+      }
+    ],
+    "title": "Twistor CR manifolds and three-dimensional conformal geometry",
+    "container-title": "Transactions of the American Mathematical Society",
+    "volume": "284",
+    "issue": "2",
+    "page": "601-616",
+    "issued": {
+      "date-parts": [
+        [
+          1984
+        ]
+      ]
+    },
+    "DOI": "10.1090/S0002-9947-1984-0743735-9"
+  },
+  {
+    "id": "Mason1989",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Mason",
+        "given": "Lionel J."
+      }
+    ],
+    "title": "Hypersurface twistors",
+    "container-title": "Twistor Newsletter",
+    "volume": "28",
+    "page": "20-23",
+    "issued": {
+      "date-parts": [
+        [
+          1989
+        ]
+      ]
+    },
+    "URL": "https://people.maths.ox.ac.uk/lmason/Tn/28/TN28-06.pdf"
+  },
+  {
+    "id": "MasonPenrose1989",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Mason",
+        "given": "Lionel J."
+      },
+      {
+        "family": "Penrose",
+        "given": "Roger"
+      }
+    ],
+    "title": "A twistorial approach to the full vacuum equations",
+    "container-title": "Twistor Newsletter",
+    "volume": "29",
+    "page": "1-5",
+    "issued": {
+      "date-parts": [
+        [
+          1989
+        ]
+      ]
+    },
+    "URL": "https://people.maths.ox.ac.uk/lmason/Tn/29/TN29-02.pdf"
+  },
+  {
+    "id": "Penrose1976",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Penrose",
+        "given": "Roger"
+      }
+    ],
+    "title": "Nonlinear gravitons and curved twistor theory",
+    "container-title": "General Relativity and Gravitation",
+    "volume": "7",
+    "issue": "1",
+    "page": "31-52",
+    "issued": {
+      "date-parts": [
+        [
+          1976
+        ]
+      ]
+    },
+    "DOI": "10.1007/BF00762011"
+  },
+  {
+    "id": "Penrose2015",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Penrose",
+        "given": "Roger"
+      }
+    ],
+    "title": "Palatial twistor theory and the twistor googly problem",
+    "container-title": "Philosophical Transactions of the Royal Society A",
+    "volume": "373",
+    "issue": "2047",
+    "page": "20140237",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "DOI": "10.1098/rsta.2014.0237"
+  },
+  {
+    "id": "Sbierski2016",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Sbierski",
+        "given": "Jan"
+      }
+    ],
+    "title": "On the existence of a maximal Cauchy development for the Einstein equations: a dezornification",
+    "container-title": "Annales Henri Poincaré",
+    "volume": "17",
+    "issue": "2",
+    "page": "301-329",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "DOI": "10.1007/s00023-015-0401-5",
+    "URL": "https://arxiv.org/abs/1309.7591v3"
+  }
+]

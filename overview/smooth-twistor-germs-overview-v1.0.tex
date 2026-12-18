@@ -1,0 +1,878 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  english,
+  11pt,
+  reqno]{amsart}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Portable additions for the arXiv-oriented profile.
+% Keep packages within the standard TeX Live distribution.
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{centernot}
+\usepackage{newunicodechar}
+
+\ifPDFTeX
+  % unicode-math supplies mathscr on Xe/LuaTeX; pdfTeX needs its own font.
+  \usepackage{mathrsfs}
+  % Explicit, meaning-preserving mappings only. Other unsupported input errors
+  % are fatal; never discard characters or guess a different math expression.
+  \newunicodechar{α}{\ensuremath{\alpha}}
+  \newunicodechar{β}{\ensuremath{\beta}}
+  \newunicodechar{γ}{\ensuremath{\gamma}}
+  \newunicodechar{δ}{\ensuremath{\delta}}
+  \newunicodechar{ε}{\ensuremath{\varepsilon}}
+  \newunicodechar{θ}{\ensuremath{\theta}}
+  \newunicodechar{λ}{\ensuremath{\lambda}}
+  \newunicodechar{μ}{\ensuremath{\mu}}
+  \newunicodechar{π}{\ensuremath{\pi}}
+  \newunicodechar{σ}{\ensuremath{\sigma}}
+  \newunicodechar{ω}{\ensuremath{\omega}}
+  \newunicodechar{ℂ}{\ensuremath{\mathbb{C}}}
+  \newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}
+  \newunicodechar{ℚ}{\ensuremath{\mathbb{Q}}}
+  \newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+  \newunicodechar{ℤ}{\ensuremath{\mathbb{Z}}}
+  \newunicodechar{∞}{\ensuremath{\infty}}
+  \newunicodechar{∈}{\ensuremath{\in}}
+  \newunicodechar{∅}{\ensuremath{\emptyset}}
+  \newunicodechar{⊂}{\ensuremath{\subset}}
+  \newunicodechar{⊆}{\ensuremath{\subseteq}}
+  \newunicodechar{∩}{\ensuremath{\cap}}
+  \newunicodechar{∪}{\ensuremath{\cup}}
+  \newunicodechar{≤}{\ensuremath{\leq}}
+  \newunicodechar{≥}{\ensuremath{\geq}}
+  \newunicodechar{≠}{\ensuremath{\neq}}
+  \newunicodechar{→}{\ensuremath{\rightarrow}}
+  \newunicodechar{↦}{\ensuremath{\mapsto}}
+  \newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+  \newunicodechar{⇔}{\ensuremath{\Leftrightarrow}}
+  \newunicodechar{−}{\ensuremath{-}}
+\fi
+\newunicodechar{□}{\ensuremath{\square}}
+
+% Portable negated hooked arrow used by several manuscripts.
+\providecommand{\nhookrightarrow}{\centernot\hookrightarrow}
+
+% U+220E END OF PROOF: render a small hollow square at the right margin.
+\newcommand{\rightqedsquare}{%
+  \ifhmode
+    \unskip\nobreak\hfill\ensuremath{\square}%
+  \else
+    \noindent\hfill\ensuremath{\square}%
+  \fi
+}
+\newunicodechar{∎}{\rightqedsquare}
+
+% Reduce avoidable overfull lines without changing the source manuscript.
+\setlength{\emergencystretch}{2em}
+% Use natural vertical spacing on AMS pages and place surplus depth at the foot.
+\raggedbottom
+\makeatletter
+% Retain the native section command (including its labels, TOC and numbering).
+% Change only the afterskip of the next run-in heading.
+\newcommand{\paperdisplaynext}{%
+  \let\paper@savedstartsection\@startsection
+  \def\@startsection##1##2##3##4##5##6{%
+    \let\@startsection\paper@savedstartsection
+    \@tempskipa ##5\relax
+    \ifdim\@tempskipa<\z@
+      \def\paper@afterskip{.35\baselineskip}%
+    \else
+      \def\paper@afterskip{##5}%
+    \fi
+    \@startsection{##1}{##2}{##3}{##4}{\paper@afterskip}{##6}}}
+\newcommand{\paperdisplaysection}{\paperdisplaynext\subsection}
+\newcommand{\paperleadspace}{%
+  \par\if@nobreak\else
+    \addpenalty{\@secpenalty}\addvspace{.5\baselineskip}%
+  \fi}
+\newcommand{\paperleadin}[1]{%
+  \ifvmode\paperleadspace\fi
+  \textbf{#1}}
+\newcommand{\pandocstatementheading}[1]{%
+  \par\if@nobreak\else
+    \addpenalty{\@beginparpenalty}%
+    \addvspace{.5\baselineskip plus .2\baselineskip minus .2\baselineskip}%
+  \fi
+  {\normalfont\bfseries #1\par}%
+  \nobreak\@afterindenttrue\@afterheading
+}
+\makeatother
+% House style: centered bold upright Abstract heading at abstract-body size.
+% The native abstract box, margins and body font remain owned by amsart.
+\usepackage{etoolbox}
+\newcommand{\pandocabstractheading}{%
+  \par\begingroup
+    % Change only the heading style; keep the contents/bookmark title plain.
+    \let\scshape\bfseries
+    \section*{\abstractname}%
+  \endgroup
+  \nobreak\noindent\ignorespaces
+}
+\makeatletter
+\patchcmd{\abstract}
+  {\item[\hskip\labelsep\scshape\abstractname.]}
+  {\item[]\pandocabstractheading}
+  {}%
+  {\PackageError{paper-ams-abstract}
+     {Unsupported amsart abstract definition}
+     {Check the installed class before updating the abstract-heading patch.}}
+\makeatother
+% Common LaTeX macros for CCG papers
+% Keep this minimal and portable across engines.
+
+% Math shortcuts
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+
+% Theorem-like environments (lightweight)
+% If you need full theoremstyles, consider amsthm or thmtools here.
+% \usepackage{amsthm}   % already available via TeX Live if needed
+% \newtheorem{theorem}{Theorem}
+% \newtheorem{lemma}{Lemma}
+
+% Code listings default (avoid minted to keep shell-escape off)
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible}
+
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={From hypersurface twistor classes to smooth vacuum germs},
+  pdfauthor={Lior Isthmus},
+  pdflang={en},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\ifXeTeX
+\special{pdf:trailerid [ <1f83d469cd20571cd4d2bf48bc93e104> <1f83d469cd20571cd4d2bf48bc93e104> ]}
+\fi
+\ifPDFTeX
+\pdftrailerid{}
+\pdftrailer{/ID [ <1f83d469cd20571cd4d2bf48bc93e104> <1f83d469cd20571cd4d2bf48bc93e104> ]}
+\fi
+\ifLuaTeX
+\pdfvariable trailerid {[ <1f83d469cd20571cd4d2bf48bc93e104> <1f83d469cd20571cd4d2bf48bc93e104> ]}
+\fi
+
+\title{From hypersurface twistor classes to smooth vacuum germs}
+\author{Lior Isthmus\textsuperscript{1}}
+\date{18 December 2026 (Overview v1.0)}
+
+\begin{document}
+\maketitle
+
+\markboth{\MakeUppercase{Lior Isthmus}}{\MakeUppercase{From hypersurface twistor classes to smooth vacuum germs}}
+
+\protect\phantomsection\label{sec:overview-title}
+
+Theorem and section numbers refer to
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.pdf}{\emph{A
+two-chirality twistor correspondence for smooth Lorentzian Ricci-flat
+germs}}, version 1.1.
+
+\footnotetext[1]{Email: \href{mailto:lioristhmus@proton.me}{\nolinkurl{lioristhmus@proton.me}}}
+\setcounter{footnote}{1}
+
+% Suppress temporary source paths in the imported figure dictionaries.
+\ifdefined\pdfsuppressptexinfo
+\pdfsuppressptexinfo=2\relax
+\fi
+
+\tableofcontents
+
+\protect\phantomsection\label{sec:smooth-googly}
+
+\section{1. The smooth googly problem}\label{the-smooth-googly-problem}
+
+Penrose's nonlinear graviton encodes one Weyl chirality
+(\citeproc{ref-Penrose1976}{Penrose 1976}). The googly problem asks how
+both can interact in one twistor construction
+(\citeproc{ref-Penrose2015}{Penrose 2015}). A smooth field may vanish to
+every order at a point and still be nonzero arbitrarily close by. What
+can replace the Taylor series?
+
+Take two ordinary CR cohomology classes of weights \(2\) and \(-6\) on
+the flat hypersurface twistor space. In a weighted domain, coupled
+reality gives real seeds on \(\mathbb R^3\). Three successive contact
+responses yield the flat scalar and vector inverses. Nonlinear transport
+solves the constraints with these inverses. Classical Einstein evolution
+develops the data. No spacetime metric is supplied.
+
+Smallness is required only of the normalized data. By rescaling and
+extension, every smooth pointed, oriented and time-oriented Lorentzian
+Ricci-flat four-germ with spin admits a presentation at its physical
+scale (\(\Lambda=0\), Theorem~1.1). Different slices or extensions can
+give different pairs. The inverse recovers their local comparison class.
+
+\newpage
+
+\protect\phantomsection\label{sec:cr-classes}
+
+\section{2. Two CR classes and the Cauchy
+seeds}\label{two-cr-classes-and-the-cauchy-seeds}
+
+The unit sphere bundle of an oriented Riemannian three-manifold carries
+a CR structure that records the conformal metric
+(\citeproc{ref-LeBrun1984}{LeBrun 1984}). Hypersurface twistor geometry
+also sees the trace-free second fundamental form
+(\citeproc{ref-Mason1989}{Mason 1989};
+\citeproc{ref-MasonPenrose1989}{Mason and Penrose 1989}). We keep the
+input space flat. On the marked space \[
+N_0=\mathbb R^3_x\times\mathbb{CP}^1,\qquad
+z(s,t)=(s^2-t^2,i(s^2+t^2),2st),
+\] the spin direction \([s:t]\) gives the complex null line spanned by
+\(z\). Put \(D=z\cdot\partial_x\). The weight-\(m\) tangential
+Cauchy--Riemann complex \(\mathscr E_m^\bullet\) has differentials \[
+d^0u=(\bar\partial u,Du),\qquad
+d^1(\alpha,\beta)=\bar\partial\beta-D\alpha,
+\] where \(\bar\partial\) acts on the sphere. Its coefficients are
+smooth with controlled polynomial growth in \(x\). Since \(z\) is
+quadratic, the horizontal component \(\beta\) has weight \(m+2\). The
+free input is an admitted pair \[
+c=(c_+,c_-)\in
+H^1(\mathscr E_2^\bullet)\oplus H^1(\mathscr E_{-6}^\bullet).
+\] At spatial frequency \(\xi\ne0\), \(D\) becomes multiplication by
+\(i\xi\cdot z\). Its two simple zeros correspond to \(\varepsilon n\),
+where \(\rho=|\xi|\), \(n=\xi/\rho\) and \(\varepsilon=\pm1\). The
+horizontal component of a coboundary vanishes at each root. The two root
+values determine the class modulo spatial polynomials (Theorem~3.3).
+
+The lines of weights \(4\) and \(-4\) at \(\varepsilon n\) give
+transverse trace-free (TT) tensors \(U^+_\varepsilon,U^-_\varepsilon\)
+of helicities \(\varepsilon,-\varepsilon\), respectively. With the
+contour normalization of §3.3 set \[
+\begin{aligned}
+ A_\varepsilon&=4i\varepsilon\rho\,U^+_\varepsilon+
+             \frac{i\varepsilon}{4\rho^3}U^-_\varepsilon,\\
+ \widehat q&=A_++A_-,\qquad
+ \widehat p=-\frac{i\rho}{2}(A_+-A_-).
+\end{aligned}
+\] The two weights obey the coupled reality condition \[
+\frac{U^-_\varepsilon(\xi)}{16\rho^4}
+=\overline{U^+_{-\varepsilon}(-\xi)}.
+\] It gives \(A_-(\xi)=\overline{A_+(-\xi)}\). Both classes contribute
+to each real seed, \(q\) for the metric and \(p\) for momentum. The
+inverse separates the helicities of
+\(\widehat q/2+i\varepsilon\widehat p/\rho\) (Theorem~3.6).
+
+Fix \(-1<\gamma<-1/2\). For root data \(b\in\mathscr W_\gamma\)
+(Definition~3.5), use the locally integrable Fourier extension at zero.
+The seeds \(q,p\) have spatial orders \(\gamma,\gamma-1\), with each
+derivative lowering the order by one.
+
+Root values miss polynomial classes. Let \(e\) be a closed cochain pair
+with root data \(b\in\mathscr W_\gamma\). By Theorem~3.10, \(e\) differs
+from the canonical lift of \(b\) by an actual coboundary \(d^0u\) if and
+only if \(\kappa_+(e)=\kappa_-(e)=0\). Test \(\kappa_+\) in its
+polynomial quotient. Admission requires both obstructions to vanish and
+the seeds to be small in a fixed finite set of weighted norms
+(Definition~3.11).
+
+\newpage
+
+\protect\phantomsection\label{sec:response}
+
+\section{3. Three contact responses and the constraint
+inverses}\label{three-contact-responses-and-the-constraint-inverses}
+
+How can a response on TT tensors produce even the longitudinal part of a
+vector inverse?
+
+Take a TT tensor \(B\) of spatial order \(\gamma-2\). Its harmonic fiber
+representative and horizontal correction give a closed cochain of weight
+\(-6\). Dualize to weight \(2\) on the conjugate sphere. Read the tensor
+\(\mathcal N_- B\) from the conic part of the normalized contact graph.
+For symmetric curl \(\mathsf C\) and dual tensor \(T\), at \(\xi\ne0\)
+we have \[
+\widehat T=\frac{i}{8\rho^4}\mathsf C(\xi)\widehat B,\qquad
+\widehat{\mathcal N_- B}=4i\mathsf C(\xi)\widehat T
+=-\frac{\widehat B}{2\rho^2},
+\] since \(\mathsf C(\xi)^2=\rho^2I\) on TT tensors. This auxiliary
+response is complex-linear and real on real inputs (Proposition~4.10).
+
+\protect\phantomsection\label{overview:responses-top}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.96\linewidth,height=\textheight,keepaspectratio,alt={Three negative responses for each E\_A. The normalized scalar contraction gives \textbackslash Delta\^{}\{-1\}. Combining it componentwise with the partial trace gives the York inverse \textbackslash Delta\_L\^{}\{-1\} (Lemma~4.11 and Theorem~4.12).}]{figures/three-contact-responses.pdf}
+\caption{Three negative responses for each \(E_A\). The normalized
+scalar contraction gives \(\Delta^{-1}\). Combining it componentwise
+with the partial trace gives the York inverse \(\Delta_L^{-1}\)
+(Lemma~4.11 and Theorem~4.12).}\label{fig:responses}
+\end{figure}
+
+Let \(E_1,\ldots,E_5\) be an orthonormal basis of trace-free symmetric
+tensors. With \(\Pi\) the TT projector, \(\rho^4\Pi(\xi)\) is
+polynomial. The corresponding differential operator \(\mathcal R_4\)
+starts each chain in \hyperref[overview:responses-top]{Figure 1}. For a
+scalar \(g\) of spatial order \(\gamma-2\) the successive tensors
+satisfy \[
+\widehat F_A^{(j)}=\left(-\tfrac12\right)^j
+\rho^{4-2j}\Pi(\xi)E_A\widehat g,\qquad 0\le j\le3.
+\] Three steps take the Fourier order from \(4\) to \(-2\). The
+low-frequency bounds give spatial orders \(\gamma-6+2j\), so each new
+input is admissible. Decay removes the polynomial ambiguity at zero.
+
+Since \(\operatorname{tr}\Pi=2\), the contraction
+\(4\sum_A E_A:F_A^{(3)}\) has multiplier \(-\rho^{-2}\). The partial
+trace \(\sum_j\Pi_{ij,kj}=(I-n\otimes n)_{ik}\) gives the multiplier
+\(-(I-n\otimes n)/(8\rho^2)\). Taking twice this term plus \(3/4\) of
+the scalar multiplier times \(I\) yields
+\(-\rho^{-2}(I-\tfrac14 n\otimes n)\), including the longitudinal
+coefficient. Theorem~4.12 gives the decaying inverse \[
+\mathsf G_0^{\mathrm{src}}=
+\operatorname{diag}(-\tfrac12\Delta^{-1},\Delta_L^{-1}),
+\qquad \Delta_L=\Delta+\tfrac13\nabla\operatorname{div}.
+\]
+
+\newpage
+
+\protect\phantomsection\label{sec:constraints}
+
+\section{4. From the constraints to a vacuum
+spacetime}\label{from-the-constraints-to-a-vacuum-spacetime}
+
+The seeds are divergence-free and trace-free for the Euclidean metric
+\(\delta\). The vacuum constraints use the unknown metric \(h\). Correct
+the seed \(s=(q,p)\) by a scalar and a vector \(y=(u,W)\), setting \[
+h=\delta+q+u\delta,\qquad K=\operatorname{TF}_h(p+L_0W).
+\] Here \(L_0W=\operatorname{TF}_\delta\mathcal L_W\delta\) and
+\(\operatorname{div}_\delta L_0=\Delta_L\). This enforces the spatial
+gauge \(\operatorname{div}_\delta\operatorname{TF}_\delta h=0\) and
+maximality \(\operatorname{tr}_hK=0\). For \(Z=(s,y)\) the constraints
+are \[
+\mathcal F(Z)=\bigl(R(h)-|K|_h^2,\operatorname{div}_hK\bigr)=0.
+\] Why \(\Lambda=0\)? The
+\href{https://github.com/lioristhmus/global-twistor-sources/blob/v1.0.1/paper/manuscript.md?plain=1\#L690-L696}{Einstein
+constraint} on a maximal slice is \(R(h)-|K|_h^2=-2\Lambda\). On the
+auxiliary \(\mathbb R^3\), the
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L7297-L7308}{weighted
+decay} of \(h-\delta\) and \(K\) makes the left side tend to zero at
+infinity.
+
+Write \(\mathsf A_Z=D_y\mathcal F_Z\) and
+\(\mathsf B_Z=D_s\mathcal F_Z\). At the flat state
+\(\mathsf A_0=\operatorname{diag}(-2\Delta,\Delta_L)\). The contractions
+in \hyperref[overview:responses-top]{Figure 1} give its exact inverse on
+weighted smooth fields. This identity defines a bounded composite on the
+base Hölder spaces even though the encoder takes four derivatives. For
+small \(Z\) the norm of
+\(\mathsf G_0^{\mathrm{src}}(\mathsf A_Z-\mathsf A_0)\) there is below
+\(1/2\). A Neumann series gives \(\mathsf A_Z^{-1}\).
+
+Let \(s(\tau)\) run from zero to the desired seed. Starting at
+\(y(0)=0\), cancel the change in the constraint defect by solving \[
+\dot y=-\mathsf A_Z^{-1}\mathsf B_Z\dot s,\qquad
+\frac{\mathrm d}{\mathrm d\tau}\mathcal F(Z)=
+\mathsf B_Z\dot s+\mathsf A_Z\dot y=0.
+\] The initial defect vanishes. Picard iteration on the radial path
+converges at the base order (Theorem~A.14). Its limit solves the
+constraints and satisfies the higher estimates. Finite iterates may have
+a defect. Piecewise \(C^1\) paths in the seed ball with the same
+endpoints give the same solution.
+
+Each state also defines two chiral spin gradients. Let \(\Theta\)
+identify the spatial tangent bundle with the orthogonal complement of
+the normal and \(P\) denote the spin connection. In an \(h\)-orthonormal
+frame \(e_a\) the gradients are \[
+\mathbb D_\pm\psi=\sum_{a=1}^3\Theta(e_a)\otimes P^\pm_{e_a}\psi.
+\] Their common symbol determines \(h\). The induced Lorentz connection
+\(D\) recovers \(K\) from the future normal \(N\) by
+\(D_XN=\Theta(K^\sharp X)\). Curvature commutators of \(P\) yield
+\(\mathcal F\) even off the constraint surface. Thus the same transport
+corrects the operators while retaining the prescribed seed
+(Propositions~4.16--4.17). Theorem~4.18 recovers the original classes
+from the resulting gradients. No separately solved initial datum enters
+this construction.
+
+Physical time \(t\) now enters. Classical Einstein Cauchy theory
+develops the data (\citeproc{ref-Sbierski2016}{Sbierski 2016}). In
+Gaussian coordinates \(g=\mathrm dt^2-h_t\) and
+\(K=\tfrac12\partial_t h_t|_{t=0}\). The initialized Cartan equations
+recover the coframe, connection and Weyl curvature on a collar. The
+gradients already determine the curvature at \(t=0\) (Theorem~2.9).
+
+\newpage
+
+\protect\phantomsection\label{sec:coverage}
+
+\section{5. Why every smooth vacuum germ is
+covered}\label{why-every-smooth-vacuum-germ-is-covered}
+
+How can small decaying data on \(\mathbb R^3\) present any vacuum germ
+\(g_*\)? At the marked point \(x_*\) fix a spacelike tangent plane, an
+adapted frame \(e\) and its spin lift. Set \[
+\phi_r(z)=\exp_{x_*}^{g_*}(r e z),\qquad g_r=r^{-2}\phi_r^*g_*,\quad r>0.
+\] On a fixed cylinder \(g_r\) is Minkowskian up to \(O(r^2)\). Seek a
+maximal graph over \(B_2\) through the origin with horizontal tangent.
+Mean curvature linearizes to \(\Delta\) at the flat graph. Free affine
+boundary values let us fix the value and gradient at the center
+(Theorem~5.2). On \(B_{7/4}\) the induced data \((\bar h,\bar K)\)
+differ from \((\delta,0)\) by \(O(r^2)\). One small \(r\) meets all base
+estimates.
+
+\protect\phantomsection\label{overview:disk-top}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=\textheight,keepaspectratio,alt={A protected disk and its local development. Extension preserves the data on B\_1. The dashed arrow compares the shaded spacetime regions schematically (Lemma~5.4 and Theorem~5.7).}]{figures/protected-disk.pdf}
+\caption{A protected disk and its local development. Extension preserves
+the data on \(B_1\). The dashed arrow compares the shaded spacetime
+regions schematically (Lemma~5.4 and Theorem~5.7).}\label{fig:disk}
+\end{figure}
+
+Multiply \(\bar h-\delta\) and \(\bar K\) by a cutoff supported in
+\(B_{3/2}\) and equal to one near \(\overline B_1\). Take the trace-free
+part of the cut-off \(\bar K\) in the new metric. The constraints can
+still fail outside \(B_1\). Lemma~B.2 adapts the exterior right inverses
+of Czimek (\citeproc{ref-Czimek2018}{2018}) to a fixed weight \(\gamma\)
+just below \(-1/2\) by conjugation and a Neumann series correction.
+Theorem~B.1 then repairs the constraints without changing either tensor
+on \(B_1\) (\hyperref[overview:disk-top]{Figure 2}).
+
+Put the data in spatial gauge by a diffeomorphism fixing the origin and
+match the spin frames. Decode the whole extension by Theorem~3.13. The
+pair regenerates the given data on a smaller patch mapped into \(B_1\).
+Cauchy uniqueness identifies the normalized metrics on a common domain
+of dependence. The generated metric \(g\) returns to physical scale by
+\[
+g^{[r]}=r^2g,\qquad h^{[r]}=r^2h,\qquad K^{[r]}=rK,\qquad
+\mathbb D_\pm^{[r]}=r^{-1}\mathbb D_\pm.
+\] This gives a local spin isometry to \(g_*\). Only the display
+requires smallness and decay. The germ can have any Weyl type.
+
+\newpage
+
+\protect\phantomsection\label{sec:carriers}
+
+\section{6. Comparing different spacelike
+slices}\label{comparing-different-spacelike-slices}
+
+Two presentations of one germ may use different slices. How do we
+compare operators and point evaluations without choosing a preferred
+slice? In Minkowski space take a null covector at the origin and two
+spacelike hyperplanes through it with relative rapidity \(\theta\ne0\).
+In boost coordinates the spatial frequencies \(\rho_i=|\xi_i|\) satisfy
+\[
+J=\frac{\rho_1}{\rho_0}
+=\cosh\theta-\sinh\theta\,\frac{(\xi_0)_1}{\rho_0}.
+\] Fourier half-density transport contributes \(J^{-1/2}\). Suppressing
+common constants gives the degree-zero and degree-one laws \[
+J^{-1/2}\rho_0^{-3/2}=J\rho_1^{-3/2},
+\qquad
+J^{-1/2}\rho_0^{-1/2}=\rho_1^{-1/2}.
+\] The degree-zero metric amplitude retains a factor varying over the
+sky, the sphere of light rays through one event. No scalar at the point
+removes it. The degree-one wave evaluation transforms exactly. The
+degrees refer to the shifted filtration of the sky module.
+
+In a curved collar choose spacelike slices, or carriers, which can
+differ from the initial disk. Every direction over the retained points
+must give a ray meeting each carrier once, transversely and away from
+its boundary. Keep the points, hits and joining null segments in one
+causally convex, globally hyperbolic neighborhood.
+
+A pseudodifferential factorization of the wave equation
+(\citeproc{ref-gerard-wrochna2014}{Gérard and Wrochna 2014}) selects the
+positive branch. Klein--Gordon normalization gives a scalar kernel
+\(\Lambda_g^+\). Modulo jointly smooth kernels it solves the wave
+equation in both slots and satisfies \[
+\Lambda_g^+-(\Lambda_g^+)^T=-iE_g,
+\qquad
+\operatorname{WF}'(\Lambda_g^+)\subset\mathcal C_g^+,
+\] where \(E_g\) is retarded minus advanced and \(\mathcal C_g^+\) pairs
+covectors on one null bicharacteristic. The prime reverses the second
+covector. The first has temporal component \(-|\xi|_h\) in future
+Gaussian coordinates. The difference of two such kernels is symmetric
+modulo smoothing. Transposition exchanges the disjoint frequency
+branches, so this difference has empty wavefront set. Theorem~6.10 fixes
+the singular part to all orders. An exact quantum state requires further
+data.
+
+Write \(C_{ab}\) for the trace on carriers \(a,b\) with half-density
+factors, and \(C_{ap}\) for the trace with the second point \(p\) left
+scalar. Set \(W_a=C_{aa}^{-1/2}\) with positive principal symbol. The
+normalized traces give \[
+\begin{aligned}
+T_{ab}&=W_aC_{ab}W_b,& e_a(p)&=W_aC_{ap},\\
+T_{ab}T_{bc}&=T_{ac},& T_{ab}e_b(p)&=e_a(p).
+\end{aligned}
+\] On a fixed carrier, differentiation in \(p\) defines a flat
+connection on the moving modules. The discarded remainders are jointly
+smooth in point, carrier and family variables. The Fourier integral
+operator \(T_{ab}\) is independent of \(p\), so it intertwines the
+connection in every direction.
+
+\newpage
+
+\protect\phantomsection\label{sec:inverses}
+
+\section{7. What the inverse recovers}\label{what-the-inverse-recovers}
+
+In the selected gauge domain, maximal vacuum data on all of
+\(\mathbb R^3\) determine exactly one ordinary pair. Proposition~A.4
+recovers the seeds \[
+\begin{aligned}
+ q&=\operatorname{TF}_\delta h,\qquad
+ \kappa=K-\frac{\operatorname{tr}_\delta K}{\operatorname{tr}_\delta h}\,h,\\
+ p&=\kappa-L_0\Delta_L^{-1}\operatorname{div}_\delta\kappa.
+\end{aligned}
+\] Once these seeds are known, the inverse helicity transform and the
+canonical lift recover the classes. A spacetime germ does not specify
+the exterior used in \hyperref[overview:disk-top]{Figure 2}. It need not
+even single out a maximal disk.
+
+A \emph{display} retains the whole pair, a positive scale, a pointed
+initial patch and a spin marking. Its marked spacetime point may lie off
+the slice. Execute the pair before restricting its output. An arrow
+compares the resulting sources near the marked point. Theorems~1.1
+and~8.3 give equivalences \[
+\mathsf{WavePair}^{\mathrm{loc}}_0
+\xrightarrow{\ E\ }\mathsf{WaveSrc}^{\mathrm{loc}}_0
+\xrightarrow{\ R\ }\mathsf{Vac}^{\mathrm{loc}}_0.
+\] Execution \(E\) is fully faithful by the definition of arrows. The
+middle groupoid tests sources independently by equations on the
+gradients, Cartan collar, ray incidence, optical and spin fields, wave
+kernel and operator modules. Recognition \(R\) reads the metric and spin
+structure. Why does it recover exactly the physical arrows?
+
+A contact comparison of the full family of skies carries the null cones
+to one another, so \(f^*g_1=c_0g_0\) with \(c_0>0\). The volume density
+changes by \(c_0^2\) in dimension four. Preserving it forces \(c_0=1\)
+(Theorem~7.3).
+
+Conversely, fix a pointed isometry \(f\) preserving both orientations
+and specify its spin lift. Even if \(f\) is undefined on the stored
+carriers, choose a disk \(D\) inside its domain. Transport to \(D\),
+push half-densities to \(f(D)\), then transport to the target carrier.
+The cocycle removes the choice of disk. The point connection makes the
+residual module scalar constant. Testing the evaluation on an open
+family of whole skies then fixes both the scalar and the normalized
+operator (Theorem~7.11).
+
+Thus each physical arrow lifts uniquely up to normalized changes of
+presentation. Opposite spin lifts stay distinct. Two displays identified
+with the same germ compare by lifting one identification followed by the
+inverse of the other. Uniqueness makes these comparisons compose.
+Applying this to a display of any recognized germ also recovers the
+independently supplied source up to comparison.
+
+\paperleadin{{\textbf{Families and descent.}}} For smoothly marked
+finite-dimensional families on common representatives, the choices are
+locally smooth. On compact subsets of a sufficiently small parameter
+neighborhood, one radius, extension branch and set of buffered domains
+suffice at every finite order (Proposition~8.4). Each estimate uses
+finitely many input norms. Atlases descend over Hausdorff
+representatives if the spin bundles descend. Each exterior stays with
+its chart.
+
+\newpage
+
+\protect\phantomsection\label{sec:claims}
+
+\section{8. Where to check the claims}\label{where-to-check-the-claims}
+
+The links open the proofs and definitions in the
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md}{tagged
+manuscript}.
+
+\begingroup
+\renewcommand{\arraystretch}{1.2}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Claim
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Main proof locations
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+The correspondence &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L48-L68}{Theorem~1.1},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L6812-L6820}{Theorem~9.8}. \\
+Two roots and coupled reality &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L1412-L1505}{Thm.~3.3},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L1668-L1753}{Def.~3.5
+and Thm.~3.6},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L2648-L2690}{Prop.~4.4}. \\
+Ordinary cohomology &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L2012-L2164}{Thms.~3.9--3.10},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L2195-L2225}{Def.~3.11
+and Cor.~3.12}. \\
+Whole data in spatial gauge &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L2270-L2308}{Theorem~3.13},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L7100-L7152}{Prop.~A.4},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L7231-L7285}{Thm.~A.6},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L7546-L7648}{Thm.~A.9}. \\
+Three contact responses &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L2487-L2644}{Thm.~4.3},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L2973-L3058}{Thm.~4.7},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L3209-L3266}{Props.~4.9--4.10},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L3311-L3371}{Lemma~4.11},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L3375-L3432}{Thm.~4.12}. \\
+Nonlinear constraint transport &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L3727-L3974}{Props.~4.16--4.17},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L3984-L4049}{Thm.~4.18},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L7833-L7894}{Prop.~A.13},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L7918-L8026}{Thm.~A.14}. \\
+Gradients and Cauchy evolution &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L254-L299}{Lemma~2.2},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L309-L390}{Thm.~2.3},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L491-L540}{Thm.~2.6},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L728-L874}{Thms.~2.9--2.10},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L965-L985}{Cor.~2.12}. \\
+Maximal disk and extension &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L4286-L4395}{Thm.~5.2
+and Cor.~5.3},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L4406-L4447}{Lemma~5.4},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L8200-L8258}{Thm.~B.1},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L9664-L9700}{proof
+in §B.8},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L8307-L8407}{Lemma~B.2}. \\
+Scale and coverage &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L4465-L4551}{Thm.~5.5},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L4559-L4606}{Prop.~5.6},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L4615-L4627}{Thm.~5.7}. \\
+Boost and wave kernel &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L4672-L4680}{§6,
+opening},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L5181-L5259}{Def.~6.9
+and Thm.~6.10},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L5298-L5362}{Def.~6.12}. \\
+Transport and evaluation &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L5452-L5529}{Thm.~6.14},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L5559-L5600}{Prop.~6.16},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L5684-L5768}{Thm.~6.19},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L5959-L5975}{Thm.~6.24}. \\
+Recognition and full lifts &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L6049-L6070}{Thm.~7.3},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L6256-L6318}{Def.~7.7},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L6384-L6433}{Thm.~7.11}. \\
+Local inverse comparisons &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L6459-L6463}{Def.~8.1},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L6467-L6485}{Prop.~8.2},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L6489-L6514}{Thm.~8.3}. \\
+Families and descent &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L4635-L4668}{Prop.~5.8},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L6522-L6528}{Prop.~8.4},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L6532-L6542}{Thm.~8.5}. \\
+The analytic locus &
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L6546-L6552}{§9,
+inputs},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L6702-L6723}{Prop.~9.5},
+\href{https://github.com/lioristhmus/smooth-twistor-germs/blob/v1.1/paper/smooth-twistor-germs-en-v1.1.md?plain=1\#L6748-L6804}{Theorem~9.7}. \\
+\end{longtable}
+}
+
+\endgroup
+
+\paperleadin{{\textbf{Analytic comparison.}}} On analytic Lorentzian
+Ricci-flat germs, §9 uses the calibrated operator correspondence
+(\citeproc{ref-IsthmusLocal2026}{Isthmus 2026}, version 1.1). Restrict
+each sector to the real locus and pass to complete formal symbols and
+modules. The analytic framing then fixes the comparison scalar. The map
+carries the degree-one evaluation and its connection, preserving the
+degree-zero calibration, the relative root and its square, coupled
+reality, spin and scale. The analytic Čech and smooth CR classes remain
+distinct inputs. The
+\href{https://github.com/lioristhmus/global-twistor-sources/blob/v1.0.1/paper/manuscript.pdf}{global
+analytic theory, v1.0.1} uses complex null monodromy. Here ray
+comparisons are local and real.
+\href{https://github.com/lioristhmus/smooth-global-twistor-sources/blob/v1.1/paper/smooth-global-twistor-sources-en-v1.1.pdf}{Paper~4}
+constructs the global wave completion.
+
+\newpage
+
+\protect\phantomsection\label{sec:disclosure}
+
+\section{AI and tool use disclosure}\label{ai-and-tool-use-disclosure}
+
+Under the author's direction, OpenAI Codex drafted this overview, drew
+the two TikZ diagrams and checked the exposition against the cited
+manuscript. Pandoc and pdfLaTeX produced the typeset document. The main
+paper documents the AI tools and computational checks used in the
+research.
+
+% Keep identifiers intact. Preserve the full targets from citeproc.
+\AddToHook{env/CSLReferences/begin}{\raggedright}
+\let\OverviewURL\url
+\ExplSyntaxOn
+\RenewDocumentCommand{\url}{m}{
+  \str_if_in:nnTF {#1}{https://doi.org/}
+    {\href{#1}{\mbox{DOI\,\str_range:nnn{#1}{17}{-1}}}}
+    {\mbox{\OverviewURL{#1}}}
+}
+\ExplSyntaxOff
+
+\protect\phantomsection\label{sec:references}
+
+\section{References}\label{references}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\sloppy
+\bibitem[\citeproctext]{ref-Czimek2018}
+Czimek, Stefan. 2018. {``An Extension Procedure for the Constraint
+Equations.''} \emph{Annals of PDE} 4: 2.
+\url{https://doi.org/10.1007/s40818-017-0039-3}.
+
+\bibitem[\citeproctext]{ref-gerard-wrochna2014}
+Gérard, Christian, and Michał Wrochna. 2014. {``Construction of Hadamard
+States by Pseudo-Differential Calculus.''} \emph{Communications in
+Mathematical Physics} 325: 713--55.
+\url{https://doi.org/10.1007/s00220-013-1824-9}.
+
+\bibitem[\citeproctext]{ref-IsthmusLocal2026}
+Isthmus, Lior. 2026. {``A Projective Twistor Correspondence for Local
+Analytic Einstein Germs.''} Preprint, version 1.1. Zenodo.
+\url{https://doi.org/10.5281/zenodo.24197319}.
+
+\bibitem[\citeproctext]{ref-LeBrun1984}
+LeBrun, Claude R. 1984. {``Twistor CR Manifolds and Three-Dimensional
+Conformal Geometry.''} \emph{Transactions of the American Mathematical
+Society} 284 (2): 601--16.
+\url{https://doi.org/10.1090/S0002-9947-1984-0743735-9}.
+
+\bibitem[\citeproctext]{ref-Mason1989}
+Mason, Lionel J. 1989. {``Hypersurface Twistors.''} \emph{Twistor
+Newsletter} 28: 20--23.
+\url{https://people.maths.ox.ac.uk/lmason/Tn/28/TN28-06.pdf}.
+
+\bibitem[\citeproctext]{ref-MasonPenrose1989}
+Mason, Lionel J., and Roger Penrose. 1989. {``A Twistorial Approach to
+the Full Vacuum Equations.''} \emph{Twistor Newsletter} 29: 1--5.
+\url{https://people.maths.ox.ac.uk/lmason/Tn/29/TN29-02.pdf}.
+
+\bibitem[\citeproctext]{ref-Penrose1976}
+Penrose, Roger. 1976. {``Nonlinear Gravitons and Curved Twistor
+Theory.''} \emph{General Relativity and Gravitation} 7 (1): 31--52.
+\url{https://doi.org/10.1007/BF00762011}.
+
+\bibitem[\citeproctext]{ref-Penrose2015}
+Penrose, Roger. 2015. {``Palatial Twistor Theory and the Twistor Googly
+Problem.''} \emph{Philosophical Transactions of the Royal Society A} 373
+(2047): 20140237. \url{https://doi.org/10.1098/rsta.2014.0237}.
+
+\bibitem[\citeproctext]{ref-Sbierski2016}
+Sbierski, Jan. 2016. {``On the Existence of a Maximal Cauchy Development
+for the Einstein Equations: A Dezornification.''} \emph{Annales Henri
+Poincaré} 17 (2): 301--29.
+\url{https://doi.org/10.1007/s00023-015-0401-5}.
+
+\end{CSLReferences}
+
+\end{document}

@@ -2,9 +2,15 @@
 
 Lior Isthmus · Version 1.1 · [ORCID](https://orcid.org/0009-0004-7908-9876)
 
+**[Start with the illustrated overview · 9 pages](overview/smooth-twistor-germs-overview-v1.0.pdf)** · [Overview sources](overview/)
+
 Two ordinary cohomology classes on the flat hypersurface twistor CR space supply the free data for a smooth Lorentzian vacuum germ. The paper constructs its metric at physical scale and gives the inverse in terms of local comparisons of presentations. The wave kernel transports those comparisons between spacelike carriers.
 
 [Paper (PDF)](paper/smooth-twistor-germs-en-v1.1.pdf) · [Markdown](paper/smooth-twistor-germs-en-v1.1.md) · [Standalone TeX](paper/smooth-twistor-germs-en-v1.1.tex) · [Changes](CHANGELOG.md)
+
+<img src="overview/figures/protected-disk.png" alt="A maximal disk is rescaled and extended. Its central data survive the extension and recover the local geometry." width="610">
+
+*Recovering a smooth vacuum germ.* The extension preserves the data on the inner ball. After evolution, the dashed arrow identifies the common region at its original physical scale.
 
 The [original checks](computations/README.md) and [additional experiments](additional-computations/paper3-smooth-twistor-additional-computations-2026-11-24-r2/README.md) give separate instructions, inputs and reference results. The additional package was verified with 56 jobs and 8178 matching scientific files. Both guides are accessible from the paper's computational supplement paragraph.
 
